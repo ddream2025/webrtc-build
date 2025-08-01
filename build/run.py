@@ -284,7 +284,8 @@ def get_webrtc(source_dir, patch_dir, version, target,
     src_dir = os.path.join(webrtc_source_dir, 'src')
     if fetch:
         with cd(src_dir):
-            cmd(['git', 'fetch'])
+            #cmd(['git', 'fetch'])
+            cmd(['git', 'fetch', '--all'])  # 拉取所有分支
             if version == 'HEAD':
                 # Update origin/HEAD (default branch may have changed)
                 cmd(['git', 'remote', 'set-head', 'origin', '-a'])
